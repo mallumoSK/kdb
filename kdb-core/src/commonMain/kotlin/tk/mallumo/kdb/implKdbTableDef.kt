@@ -154,12 +154,12 @@ fun ImplKdbTableDef.sqlCreator(redeclareType: Boolean = false, isSqlite: Boolean
 @Suppress("FunctionName")
 fun ImplKdbTableDef.redeclare1_Refill(): String {
     return StringBuilder().apply {
-        append("INSERT INTO KDB_REDECLARE_TABLE_$name SELECT ")
+        append("INSERT INTO `KDB_REDECLARE_TABLE_$name` SELECT ")
         columns.forEachIndexed { index, item ->
             if (index != 0) append(",")
-            append(item.name)
+            append("`${item.name}`")
         }
-        append(" FROM $name")
+        append(" FROM `$name`")
     }.toString()
 }
 
